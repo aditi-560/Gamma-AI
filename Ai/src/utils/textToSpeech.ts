@@ -5,7 +5,6 @@
 
 class TextToSpeechService {
   private synthesis: SpeechSynthesis;
-  private currentUtterance: SpeechSynthesisUtterance | null = null;
   private voices: SpeechSynthesisVoice[] = [];
 
   constructor() {
@@ -87,7 +86,6 @@ class TextToSpeechService {
     console.log('🔊 Speaking:', text);
 
     const utterance = new SpeechSynthesisUtterance(text);
-    this.currentUtterance = utterance;
 
     // Set voice
     const voice = this.getChildFriendlyVoice();
@@ -103,7 +101,6 @@ class TextToSpeechService {
     // Event handlers
     utterance.onend = () => {
       console.log('✅ Speech completed');
-      this.currentUtterance = null;
       onEnd?.();
     };
 
@@ -111,13 +108,11 @@ class TextToSpeechService {
       // Ignore "interrupted" and "canceled" errors - they're expected when we stop speech
       if (event.error === 'interrupted' || event.error === 'canceled') {
         console.log('ℹ️ Speech interrupted (normal)');
-        this.currentUtterance = null;
         // Don't call onEnd or onError - just clean up
         return;
       }
       
       console.error('❌ Speech error:', event.error);
-      this.currentUtterance = null;
       onError?.(new Error(event.error));
     };
 
@@ -136,7 +131,6 @@ class TextToSpeechService {
     if (this.synthesis.speaking) {
       console.log('🛑 Stopping speech');
       this.synthesis.cancel();
-      this.currentUtterance = null;
     }
   }
 

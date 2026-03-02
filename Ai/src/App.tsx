@@ -237,7 +237,7 @@ const App = () => {
               {/* Image Card */}
               <ImageCard
                 imageUrl="https://images.unsplash.com/photo-1503066211613-c17ebc9daef0?w=600&h=800&fit=crop"
-                alt="Friendly puppy with big eyes"
+                alt="A white tiger sitting in a jungle"
                 status={status}
                 onImageDescriptionChange={setImageDescription}
               />

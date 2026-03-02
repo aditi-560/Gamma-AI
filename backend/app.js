@@ -9,9 +9,35 @@ import conversationRoutes from "./routes/conversation.routes.js";
 
 const app = express();
 
-// CORS configuration - OPTIMIZED: More secure
+// CORS configuration - OPTIMIZED: Flexible origin handling
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  'http://localhost:5173',
+  'http://localhost:3000',
+  'https://gamma-n1bdw5tsg-aditi-560s-projects.vercel.app',
+].filter(Boolean);
+
 app.use(cors({
-  origin: "https://gamma-n1bdw5tsg-aditi-560s-projects.vercel.app/",
+  origin: (origin, callback) => {
+    // Allow requests with no origin (mobile apps, Postman, etc.)
+    if (!origin) return callback(null, true);
+    
+    // Remove trailing slash from origin for comparison
+    const normalizedOrigin = origin.replace(/\/$/, '');
+    
+    // Check if origin is allowed (with or without trailing slash)
+    const isAllowed = allowedOrigins.some(allowed => {
+      const normalizedAllowed = allowed?.replace(/\/$/, '');
+      return normalizedAllowed === normalizedOrigin;
+    });
+    
+    if (isAllowed) {
+      callback(null, true);
+    } else {
+      console.warn('⚠️ CORS blocked origin:', origin);
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
@@ -35,7 +61,16 @@ app.use((req, res, next) => {
   next();
 });
 
-// Health check endpoint
+// Root health check endpoint
+app.get('/health', (req, res) => {
+  res.json({ 
+    status: 'ok', 
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime()
+  });
+});
+
+// Health check endpoint with /api prefix
 app.get('/api/health', (req, res) => {
   res.json({ 
     status: 'ok', 

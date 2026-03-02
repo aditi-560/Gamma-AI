@@ -11,7 +11,7 @@ const app = express();
 
 // CORS configuration - OPTIMIZED: More secure
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:5173",
+  origin: "https://gamma-n1bdw5tsg-aditi-560s-projects.vercel.app/",
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']

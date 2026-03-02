@@ -1,4 +1,4 @@
-# BuddyAI - Voice Conversation Interface for Children
+# Gamma AI - Voice Conversation Interface for Children
 
 > An interactive, child-friendly AI conversation application that enables natural voice-based interactions with contextual image understanding and real-time speech processing.
 
